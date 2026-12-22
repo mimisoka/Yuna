@@ -27,7 +27,7 @@ const client = new Client({
   })
 });
 
-// --- AUTO-LOAD COMMAND FILES ---
+// alcf
 client.commands = new Collection();
 const commandsJSON = new Array();
 const commandsPath = path.join(__dirname, 'commands');
@@ -61,7 +61,7 @@ client.once('clientReady', async () => {
 
 
 
-// --- GROQ AI CHAT + MULTI-MODEL FAILOVER ---
+// failsafe (broken) api
 const userCooldowns = new Map();
 let lastGlobalCall = 0; // Prevents multiple users from draining TPM at once
 
@@ -107,7 +107,7 @@ async function chatYuna(guildId, channelId, username, userText, userId) {
     `- Set "learned_user_note" to a short 1-sentence summary about ${username} ONLY if you learned something new; otherwise null.`
   ].join('\n');
 
-  const GROQ_ENDPOINT = ['https:/api.groq.com/openai/v1/chat/completions']
+  const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions'
   const modelsToTry = ['qwen/qwen3.8-27b', 'llama-3.1-8b-instant'];
 
   for (const modelName of modelsToTry) {
@@ -195,7 +195,7 @@ client.on('interactionCreate', async (interaction) => {
   }
 });
 
-// --- AUTO-REACTION TRIGGERS ---
+// a.r.t
 const reactionRules = [
   { keywords: ['yuna'], emojis: ['💖', '✨', '👀'], affinity: 1, mood: null },
   {
@@ -253,7 +253,7 @@ async function handleAutoReactions(message) {
   }
 }
 
-// --- HUMAN TYPING HELPER ---
+// typingtime
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function sendHumanReply(message, replyText) {
@@ -267,7 +267,7 @@ async function sendHumanReply(message, replyText) {
   });
 }
 
-// --- MESSAGE, DM & @MENTION HANDLER ---
+// m@anddm handler
 client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
   if (client.isAsleep && message.author.id !== OWNER_ID) return;
@@ -275,7 +275,7 @@ client.on('messageCreate', async (message) => {
   const sticker = message.stickers.first();
   const stickerContext = sticker ? `[Sent a sticker: "${sticker.name}"${sticker.description ? ` - ${sticker.description}` : ''}]` : '';
 
-  // 1. Handle Direct Messages (DMs)
+  //Handle Direct Messages (DMs)
   if (!message.guild) {
     if (message.author.id === OWNER_ID) {
       const targetChannel = await client.channels.fetch(PUPPET_CHANNEL_ID).catch(() => null);
@@ -312,7 +312,7 @@ client.on('messageCreate', async (message) => {
     return sendHumanReply(message, replyText);
   }
 
-  // 2. Handle Server Messages
+  // Handle Server Messages
   await handleAutoReactions(message);
 
   const isMentioned =
