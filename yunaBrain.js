@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DB_PATH = path.join(__dirname, 'yuna_memory.json');
-const CREATOR_ID = '1405546157957972050';
+const CREATOR_ID = '864141865120170034';
 
 let store = {
   chat: {},
